@@ -234,18 +234,9 @@ resource "aws_cloudfront_distribution" "website_distribution" {
     }
   }
 
-  # SPA fallback
-  custom_error_response {
-    error_code         = 404
-    response_code      = 200
-    response_page_path = "/index.html"
-  }
-
-  custom_error_response {
-    error_code         = 403
-    response_code      = 200
-    response_page_path = "/index.html"
-  }
+  # There is deliberately no `custom_error_response` on the distribution, so no SPA fallback:
+  # those apply to every behaviour and turned each /api/* 403 and 404 into `200 text/html`.
+  # The UI uses hash routes and needs none. Do not bring them back.
 
   viewer_certificate {
     acm_certificate_arn      = aws_acm_certificate_validation.spacetraders.certificate_arn

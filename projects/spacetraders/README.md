@@ -2,7 +2,7 @@
 
 Static site + CloudFront routing for the SpaceTraders mining POC's `command-interface` frontend.
 
-- S3 (private, OAC) + CloudFront serves the Vite build, with SPA fallback (404/403 -> index.html).
+- S3 (private, OAC) + CloudFront serves the Vite build, with no SPA fallback: the UI uses hash routes, and error statuses (including `/api/*`) pass through.
 - Three `ordered_cache_behavior`s (`/api/v1/*`, `/api/agent/*`, `/api/fleet/*`) route to the shared
   EC2 host's navigation-service, agent-service, and fleet-service ports respectively, each read via
   cross-repo `terraform_remote_state` from `V-M-Pioneer-Trading/infrastructure`'s corresponding

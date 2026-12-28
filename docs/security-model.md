@@ -31,6 +31,11 @@ Two further guards matter now that the repo is public:
   Tags are mutable; `apply.yml` assumes an administrator role, so a hijacked tag
   would be an account takeover. Dependabot keeps the pins current.
 
+Coding agents may merge a pull request through heinzelwerk's `merge-gate` only when
+every changed file is under `projects/spacetraders/`, all plans are green, and a
+separate agent validated that commit (`docs/agents/heinzelwerk/merge-policy.json`,
+read from `main`). A merge applies nothing; `apply.yml` stays a human's call.
+
 `bootstrap/` is applied from a workstation, never from CI, because it manages the
 OIDC provider and the CI roles themselves — a bad run there could otherwise break
 its own trust and lock everyone out.

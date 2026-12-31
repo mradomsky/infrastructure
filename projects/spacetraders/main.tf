@@ -147,6 +147,8 @@ resource "aws_cloudfront_distribution" "website_distribution" {
       "/api/automation/v1/*",
       "/api/automation/health",
       "/api/st-gateway/health",
+      "/api/market/v1/*",
+      "/api/market/health",
       # increment 3 Stage 4 / auth-design.md decision 9. Deliberately NOT
       # /api/auth/v1/status here — that one gets its own ordered_cache_behavior
       # below with a nonzero TTL; every path in this set is TTL-0 like the rest
